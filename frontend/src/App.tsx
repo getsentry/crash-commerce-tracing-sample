@@ -537,7 +537,7 @@ function App() {
           const data: { orderId: string; paymentProvider: string } = await response.json()
           span.setAttribute('order.id', data.orderId)
           span.setAttribute('payment.provider', data.paymentProvider)
-          Sentry.logger.info(Sentry.logger.fmt`✨ Order ${data.orderId} confirmed via ${data.paymentProvider}`)
+          Sentry.logger.info(Sentry.logger.fmt`Order ${data.orderId} confirmed via ${data.paymentProvider}`)
           
           // Show order confirmation
           setOrderConfirmation({
@@ -551,7 +551,7 @@ function App() {
           span.setStatus({ code: 2, message: 'internal_error' })
           const errorMessage = err instanceof Error ? err.message : 'Checkout failed'
           setCheckoutError(errorMessage)
-          Sentry.logger.error(Sentry.logger.fmt`❌ ${errorMessage}`)
+          Sentry.logger.error(Sentry.logger.fmt`${errorMessage}`)
         } finally {
           setIsCheckingOut(false)
         }
