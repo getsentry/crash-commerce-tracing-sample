@@ -204,7 +204,7 @@ app.post('/api/checkout', async (req: Request, res: Response) => {
         // Simulate payment
         const charge = await Sentry.startSpan(
           {
-            name: `Charge ${requestedProvider}`,
+            name: 'Charge Payment Provider',
             op: 'commerce.payment',
             attributes: {
               'payment.provider': requestedProvider,
