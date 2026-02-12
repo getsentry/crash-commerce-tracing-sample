@@ -16,10 +16,10 @@
     "loadtest": "node scripts/playwright-loadtest.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.54.2",
+    "@playwright/test": "^1.56.1",
     "concurrently": "^9.1.2"
   },
   "dependencies": {
-    "playwright": "^1.54.2"
+    "playwright": "^1.56.1"
   }
 }
